@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8f8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>DriverPrint • Driver documents</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.svg">
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="graphics.js" defer></script>
+<script src="layout.js" defer></script>
+<script src="scan.js" defer></script>
+<script src="editor.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="logo.svg" alt="">Driver<span>Print</span></div>
+  <div class="privacy"><i data-icon="shield"></i> Photos stay on this device</div>
+  <button id="help" class="plain"><i data-icon="help"></i>Help</button>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>Driver documents</h1><p>Add four photos to create a 2-page A4 PDF.</p></div>
+    <div class="progress"><span id="count" aria-live="polite"></span><div id="meter"><b></b><b></b><b></b><b></b></div></div>
+  </section>
+  <div class="workspace">
+    <section id="slots" aria-label="Document photos"></section>
+    <aside>
+      <div class="preview-head"><h2>Print preview</h2><span>A4 &nbsp;·&nbsp; 2 pages</span></div>
+      <div class="pages" id="mini"></div>
+      <div class="settings"><i data-icon="duplex"></i><div><strong>Print on both sides</strong><p>Flip on long edge</p><p>Scale 100% / Actual size</p></div></div>
+      <div class="actions">
+        <button id="download" class="solid"><i data-icon="download"></i>Download PDF</button>
+        <button id="print" class="outline"><i data-icon="printer"></i>Print</button>
+        <button id="reset" class="plain"><i data-icon="reset"></i>Next driver</button>
+      </div>
+    </aside>
+  </div>
+  <div class="mobile-private"><i data-icon="shield"></i> Photos stay on this device</div>
+  <noscript>Turn on JavaScript to add photos.</noscript>
+</main>
+<div id="printout" aria-hidden="true"></div>
+<dialog id="picker" aria-labelledby="pickTitle">
+  <div class="heading"><h2 id="pickTitle"></h2><button data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="choices">
+    <button class="solid" id="camera"><i data-icon="camera"></i>Take photo</button>
+    <button class="outline" id="photos"><i data-icon="image"></i>Photo library</button>
+    <button class="outline" id="files"><i data-icon="folder"></i>Choose file</button>
+  </div>
+  <p class="formats">JPG, PNG or HEIC</p>
+  <input hidden id="capture" type="file" accept="image/*" capture="environment">
+  <input hidden id="library" type="file" accept="image/*">
+  <input hidden id="browse" type="file" accept=".jpg,.jpeg,.png,.heic,.heif,image/jpeg,image/png,image/heic,image/heif">
+  <video id="feed" playsinline muted autoplay hidden></video>
+  <button class="solid" id="snap" hidden><i data-icon="camera"></i>Take photo</button>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <div class="heading"><h2 id="reviewTitle"></h2><button data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <p id="tip" role="status"></p>
+  <div id="stage"><div id="photo"></div></div>
+  <div class="tools">
+    <button class="outline" id="corners"><i data-icon="crop"></i><span>Adjust corners</span></button>
+    <button class="outline" id="rotate"><i data-icon="rotate"></i>Rotate 90°</button>
+  </div>
+  <div class="bottom"><button class="plain" id="replace">Replace</button><button class="solid" id="save">Done</button></div>
+</dialog>
+<dialog id="large" aria-labelledby="pageTitle">
+  <div class="heading"><h2 id="pageTitle"></h2><button data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="zoom"></div>
+  <button id="other" class="outline"></button>
+</dialog>
+<dialog id="message" aria-labelledby="msgTitle">
+  <div class="heading"><h2 id="msgTitle"></h2><button data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="copy"></div>
+  <div class="bottom"><button class="outline" data-close id="cancel">Cancel</button><button class="solid" id="confirm">OK</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>
